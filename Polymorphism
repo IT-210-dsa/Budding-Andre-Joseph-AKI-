@@ -1,0 +1,38 @@
+#include <iostream>
+using namespace std;
+
+class BankAccount {
+public:
+    virtual void showAccount() {
+        cout << "General Bank Account" << endl;
+    }
+};
+
+class SavingsAccount : public BankAccount {
+public:
+    void showAccount() override {
+        cout << "Savings Account" << endl;
+    }
+};
+
+class CurrentAccount : public BankAccount {
+public:
+    void showAccount() override {
+        cout << "Current Account" << endl;
+    }
+};
+
+int main() {
+    BankAccount* account;
+
+    SavingsAccount savings;
+    CurrentAccount current;
+
+    account = &savings;
+    account->showAccount();
+
+    account = &current;
+    account->showAccount();
+
+    return 0;
+}
