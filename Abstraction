@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+class BankAccount {
+private:
+    int balance = 1000;
+
+public:
+    void deposit(int amount) {
+        balance += amount;
+    }
+
+    void withdraw(int amount) {
+        balance -= amount;
+    }
+
+    void showBalance() {
+        cout << "Current Balance: " << balance;
+    }
+};
+
+int main() {
+    BankAccount account;
+
+    account.deposit(500);
+    account.withdraw(200);
+    account.showBalance();
+
+    return 0;
+}
